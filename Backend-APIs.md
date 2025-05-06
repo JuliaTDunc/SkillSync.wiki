@@ -1,4 +1,5 @@
-### POST /users/signup
+## POST /users/signup
+### Registers a new user, job seekers and employers
 * RES 201 - Success Created
 ```json
 {
@@ -14,16 +15,16 @@
 ```
 ***
 
-### POST /users/login
+## POST /users/login
 
-### GET /users/profile
+## GET /users/profile
 
-### POST /jobs
+## POST /jobs
 
-### GET /jobs
+## GET /jobs
 
-### GET /jobs/:id
+## GET /jobs/:id
 
-### POST /applications/:jobId
+## POST /applications/:jobId
 
-### GET /applications/:jobId
+## GET /applications/:jobId
