@@ -1,6 +1,6 @@
 ## Users
 ### POST /users/signup
-_Registers a new user, job seekers and employers_
+_Registers a new user, job seekers and employers._
 * RES 201 - Success Created
 ```json
 {
@@ -17,6 +17,20 @@ _Registers a new user, job seekers and employers_
 ***
 
 ### POST /users/login
+_Logs in an existing user._
+* RES 200 - Success OK
+```json
+{
+  "message": "Login successful",
+  "token": "authToken"
+}
+```
+* RES 401 - Unauthorized 
+```json
+{
+  "error": "Invalid credentials"
+}
+```
 ***
 ### GET /users/profile
 ***
