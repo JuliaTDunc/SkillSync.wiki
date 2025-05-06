@@ -1,3 +1,4 @@
+## Users
 ### POST /users/signup
 _Registers a new user, job seekers and employers_
 * RES 201 - Success Created
@@ -19,12 +20,15 @@ _Registers a new user, job seekers and employers_
 ***
 ### GET /users/profile
 ***
+## Jobs
 ### POST /jobs
 ***
 ### GET /jobs
 ***
 ### GET /jobs/:id
 ***
+## Applications
+
 ### POST /applications/:jobId
 ***
 ### GET /applications/:jobId
