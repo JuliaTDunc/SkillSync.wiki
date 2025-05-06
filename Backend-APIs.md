@@ -3,7 +3,7 @@
 ```json
 {
   "message": "User registered successfully",
-  "userId": "uniqueUserId"
+  "userId": "userId"
 }
 ```
 * RES 400 - Bad Request
