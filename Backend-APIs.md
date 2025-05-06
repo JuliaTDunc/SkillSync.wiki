@@ -1,4 +1,9 @@
 ### POST /users/signup
+```json
+{
+  "message": "User registered successfully",
+  "userId": "uniqueUserId"
+}
 
 ### POST /users/login
 
