@@ -38,7 +38,7 @@ _Retrieves the profile information of the authenticated user._
 ```json
 {
   "userId": "userId",
-  "userType": "seeker" : "employer",
+  "userType": "seeker" (or "employer"),
   "email": "example@email.com",
   "name": "User Name",
 }
