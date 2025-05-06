@@ -12,6 +12,8 @@
   "error": "Email already exists"
 }
 ```
+***
+
 ### POST /users/login
 
 ### GET /users/profile
