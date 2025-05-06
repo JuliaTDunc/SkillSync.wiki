@@ -4,7 +4,7 @@
   "message": "User registered successfully",
   "userId": "uniqueUserId"
 }
-
+```
 ### POST /users/login
 
 ### GET /users/profile
