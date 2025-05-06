@@ -1,8 +1,15 @@
 ### POST /users/signup
+* RES 201 - Success Created
 ```json
 {
   "message": "User registered successfully",
   "userId": "uniqueUserId"
+}
+```
+* RES 400 - Bad Request
+``` json
+{
+  "error": "Email already exists"
 }
 ```
 ### POST /users/login
