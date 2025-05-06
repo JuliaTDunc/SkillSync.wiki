@@ -33,6 +33,22 @@ _Logs in an existing user._
 ```
 ***
 ### GET /users/profile
+_Retrieves the profile information of the authenticated user._
+* RES 200 - Success OK
+```json
+{
+  "userId": "userId",
+  "userType": "seeker" | "employer",
+  "email": "example@email.com",
+  "name": "User Name",
+}
+```
+* RES 401 - Unauthorized
+```json
+{
+  "error": "Unauthorized"
+}
+```
 ***
 ## Jobs
 ### POST /jobs
