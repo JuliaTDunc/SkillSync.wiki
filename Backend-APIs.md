@@ -33,7 +33,7 @@ _Logs in an existing user._
 ```
 ***
 ### GET /users/profile
-_Retrieves the profile information of the authenticated user._
+_Retrieves the profile information of the authenticated user, job seekers and employers._
 * RES 200 - Success OK
 ```json
 {
