@@ -1,5 +1,5 @@
 ### POST /users/signup
-_ Registers a new user, job seekers and employers_
+_Registers a new user, job seekers and employers_
 * RES 201 - Success Created
 ```json
 {
