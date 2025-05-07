@@ -41,6 +41,10 @@ _Retrieves the profile information of the authenticated user, job seekers and em
   "userType": "seeker",
   "email": "example@email.com",
   "name": "User Name",
+  "skills": [
+      { "id": "skillId", "name": "skillName", "years_experience": "integer" },
+      { "id": "skillId", "name": "skillName", "years_experience": null }
+    ],
 }
 ```
 * RES 401 - Unauthorized
@@ -49,13 +53,132 @@ _Retrieves the profile information of the authenticated user, job seekers and em
   "error": "Unauthorized"
 }
 ```
+### GET /users/applications
+_Returns all active applications of the authenticated user, job seekers only._
+* RES 200 - Success OK
+```json
+[
+    {
+      "id": "applicationId1",
+      "job_id": "jobId",
+      "seeker_id": "userId",
+      "apply_date": "YYYY-MM-DDTHH:MM:SS.SSSZ",
+      "job": {
+        "id": "jobId",
+        "title": "Job Title",
+      }
+    },
+    {
+      "id": "applicationId",
+      "job_id": "jobId",
+      "seeker_id": "userId",
+      "apply_date": "YYYY-MM-DDTHH:MM:SS.SSSZ",
+      "job": {
+        "id": "jobId",
+        "title": "Job Title",
+      }
+    }
+  ]
+```
+* RES 401 - Unauthorized
+```json
+{
+"error" : "Unauthorized"
+}
+```
+* RES 403 - Forbidden
+```json
+{
+"error": "Only job seekers can access their applications."
+}
+```
 ***
 ## Jobs
 ### POST /jobs
+_Creates a new job posting, employers only._
+* RES 201 - Success Created
+```json
+{
+"message": "Job posted successfully",
+  "jobId": "jobId"
+}
+```
+* RES 401 - Unauthorized
+```json
+"error": "Unauthorized"
+```
+* RES 400 - Bad Request
+```json
+{
+  "error": "Validation error",
+  "details": {
+    "title": "Title is required",
+    "description": "Description must be at least 50 characters",
+    "location": "Location cannot be empty",
+    "skills": "Skills cannot be empty"
+  }
+}
+```
 ***
 ### GET /jobs
+_Receives a list of all job postings with query parameters, job seekers only._
+* RES 200 - Success OK
+```json
+[
+ {
+  "jobId": "jobId",
+  "title": "jobTitle",
+  "description": "jobDescription",
+  "location": "jobLocation",
+  "skills": [
+      { "id": "skillId", "name": "skillName", "years_experience": "integer" },
+      { "id": "skillId", "name": "skillName", "years_experience": null }
+    ],
+ },
+ {
+  "jobId": "jobId",
+  "title": "jobTitle",
+  "description": "jobDescription",
+  "location": "jobLocation",
+  "skills": [
+      { "id": "skillId", "name": "skillName", "years_experience": "integer" },
+      { "id": "skillId", "name": "skillName", "years_experience": null }
+    ],
+ }
+]
+```
+* RES 401 - Unauthorized
+```json
+"error": "Unauthorized"
+```
 ***
 ### GET /jobs/:id
+_Retrieves details for a specific job posting._
+RES 200 - Success OK
+```json
+{
+  "jobId": "jobId",
+  "title": "jobTitle",
+  "description": "jobDescription",
+  "location": "jobLocation",
+  "skills": [
+       { "id": "skillId", "name": "skillName", "years_experience": "integer" },
+       { "id": "skillId", "name": "skillName", "years_experience": null }
+    ],
+}
+```
+* RES 404 - Error Not Found
+```json
+{
+ "error": "Job not found"
+}
+```
+* RES 401 - Unauthorized
+```json
+{
+"error": "Unauthorized"
+}
+```
 ***
 ## Applications
 
