@@ -201,6 +201,7 @@ RES 200 - Success OK
  {
   "error": "You have already applied for this job"
  }
+```
 ***
 ### GET /applications/:jobId
 * RES 200 - Success OK
