@@ -176,12 +176,64 @@ RES 200 - Success OK
 * RES 401 - Unauthorized
 ```json
 {
-"error": "Unauthorized"
+ "error": "Unauthorized"
 }
 ```
 ***
 ## Applications
 
 ### POST /applications/:jobId
+* RES 201 - Created
+```json
+ {
+  "message": "Application submitted",
+  "applicationId": "applicationId"
+ }
+```
+* RES 401 - Unauthorized
+```json
+ {
+  "error": "Unauthorized"
+ }
+```
+* RES 409 - Error Conflict
+```json
+ {
+  "error": "You have already applied for this job"
+ }
 ***
 ### GET /applications/:jobId
+* RES 200 - Success OK
+```json
+{
+ "id": "applicationId",
+ "job_id": "jobId",
+ "seeker_id": "userId",
+ "apply_date": "YYYY-MM-DDTHH:MM:SS.SSSZ",
+ "coverLetter": "string or null",
+ "resumeUrl": "string or null",
+ "job": {
+    "id": "jobId",
+    "title": "Job Title",
+    "description": "jobDescription",
+    "location": "jobLocation",
+    "skills": [
+      { "id": "skillId", "name": "Skill Name", "years_experience": 
+       integer
+      }
+    ]
+  }
+}
+```
+* RES 401 - Unauthorized
+```json
+{
+ "error": "Unauthorized"
+}
+```
+* RES 404 - Not Found
+```json
+{
+ "error": "Application not found"
+}
+```
