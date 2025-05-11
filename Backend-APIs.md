@@ -180,9 +180,74 @@ RES 200 - Success OK
 }
 ```
 ***
+***
+## Skills
+### POST /skills
+_Creates a new skill._
+* RES 201 - Success Created
+```json
+{
+ "id": "skillId",
+ "name": "skillName"
+}
+```
+* RES 409 - Conflict Error
+```json
+{
+ "error": "Skill already exists"
+}
+```
+* RES 400 - Bad Request
+```json
+{
+ "error": "Validation error",
+ "details" : {
+      "name": "Skill name is required"
+   } 
+}
+```
+### GET /skills
+_Retrieves all skills._
+* RES 200 - OK
+```json
+{
+ [
+    {
+      "id": "skillId",
+      "name": "skillName"
+    },
+    {
+      "id": "skillId",
+      "name": "skillName"
+    },
+  ]
+}
+```
+### DELETE /skills/:skillId
+_Deletes an existing skill._
+* RES 200 - Success OK
+```json
+{
+ "message": "Skill deleted successfully"
+}
+```
+* RES 401 - Unauthorized
+```json
+{
+ "error": "Unauthorized"
+}
+```
+* RES 404 - Not Found
+```json
+  {
+    "error": "Skill not found"
+  }
+```
+***
 ## Applications
 
 ### POST /applications/:jobId
+_Creates a new job application, job seekers only._
 * RES 201 - Created
 ```json
  {
@@ -204,6 +269,7 @@ RES 200 - Success OK
 ```
 ***
 ### GET /applications/:jobId
+_Retrieves all applications for a job posting, employers only._
 * RES 200 - Success OK
 ```json
 {
@@ -220,7 +286,7 @@ RES 200 - Success OK
     "location": "jobLocation",
     "skills": [
       { "id": "skillId", "name": "Skill Name", "years_experience": 
-       integer
+       "integer"
       }
     ]
   }
