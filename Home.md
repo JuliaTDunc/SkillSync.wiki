@@ -22,3 +22,5 @@
 ### [Backend API Documentation](https://github.com/JuliaTDunc/SkillSync/wiki/Backend-APIs)
 ***
 ### [Database Schema](https://github.com/JuliaTDunc/SkillSync/wiki/DB-Schema)
+***
+### [MVP Feature List](https://github.com/JuliaTDunc/SkillSync/wiki/MVP-Feature-List)
