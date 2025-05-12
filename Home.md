@@ -19,4 +19,5 @@
 * Database: SQL, SQLAlchemy
 
 
-### Backend API `https://github.com/JuliaTDunc/SkillSync/wiki/Backend-APIs`
+### [Backend API Documentation](https://github.com/JuliaTDunc/SkillSync/wiki/Backend-APIs)
+### [Database Schema](https://github.com/JuliaTDunc/SkillSync/wiki/DB-Schema)
